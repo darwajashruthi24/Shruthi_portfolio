@@ -256,8 +256,8 @@ footer{border-top:1px solid var(--line);padding:64px 8vw 44px;max-width:1440px;m
 }
 
 /* ---------- Reveal ---------- */
-.reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease}
-.reveal.in{opacity:1;transform:none}
+.reveal{opacity:0;transform:translateY(28px);filter:blur(6px);transition:opacity .8s ease,transform .8s ease,filter .8s ease}
+.reveal.in{opacity:1;transform:none;filter:blur(0)}
 .reveal-d1{transition-delay:.08s}.reveal-d2{transition-delay:.16s}.reveal-d3{transition-delay:.24s}
 
 /* ---------- Back to top ---------- */
@@ -289,6 +289,64 @@ footer{border-top:1px solid var(--line);padding:64px 8vw 44px;max-width:1440px;m
   .t-card{padding:24px 22px}
   .foot-grid{grid-template-columns:1fr}
 }
+
+/* ================= POLISH v2 — glass, aurora, motion ================= */
+/* Floating glass pill nav */
+nav{left:50%;transform:translateX(-50%);top:16px;width:min(1220px,95vw);border-radius:99px;border:1px solid var(--line);background:#070b16b3;backdrop-filter:blur(16px);padding:12px 26px}
+nav.scrolled{background:#070b16e0;padding:10px 26px;border-color:#4f7cff3d;box-shadow:0 18px 44px #00000080}
+.mobile-menu{z-index:1001}
+/* Hero blueprint grid + aurora */
+.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(#ffffff09 1px,transparent 1px),linear-gradient(90deg,#ffffff09 1px,transparent 1px);background-size:54px 54px;-webkit-mask-image:radial-gradient(ellipse 90% 70% at 50% 30%,#000 30%,transparent 75%);mask-image:radial-gradient(ellipse 90% 70% at 50% 30%,#000 30%,transparent 75%);z-index:0}
+.aurora{position:absolute;border-radius:50%;filter:blur(90px);z-index:0;pointer-events:none;opacity:.5}
+.aurora-1{width:480px;height:480px;background:#4f7cff38;top:-120px;left:6%;animation:drift1 13s ease-in-out infinite alternate}
+.aurora-2{width:380px;height:380px;background:#22d3ee2e;bottom:-100px;right:10%;animation:drift2 16s ease-in-out infinite alternate}
+@keyframes drift1{from{transform:translate(0,0) scale(1)}to{transform:translate(90px,50px) scale(1.15)}}
+@keyframes drift2{from{transform:translate(0,0) scale(1.1)}to{transform:translate(-80px,-40px) scale(.95)}}
+.hero h1 .grad{filter:drop-shadow(0 0 26px #4f7cff40)}
+/* Floating shapes */
+.shape{position:absolute;z-index:1;border:1.5px solid #4f7cff55;border-radius:6px;animation:floaty 7s ease-in-out infinite;pointer-events:none}
+.shape.s1{width:22px;height:22px;top:21%;left:5%}
+.shape.s2{width:13px;height:13px;top:64%;left:11%;border-color:#22d3ee66;border-radius:50%;animation-delay:1.2s}
+.shape.s3{width:17px;height:17px;top:26%;right:6%;transform:rotate(24deg);animation-delay:.6s}
+.shape.s4{width:10px;height:10px;bottom:19%;right:13%;background:#22d3ee55;border:0;border-radius:50%;animation-delay:2s}
+@media(max-width:900px){.shape{display:none}}
+/* Scroll hint */
+.scroll-hint{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--muted2);font-family:var(--font-m);font-size:10.5px;letter-spacing:.34em;text-transform:uppercase;z-index:3}
+.mouse{width:24px;height:38px;border:1.5px solid #4f7cff66;border-radius:14px;position:relative}
+.mouse::after{content:"";position:absolute;top:7px;left:50%;width:4px;height:8px;margin-left:-2px;border-radius:99px;background:#22d3ee;animation:wheel 1.8s ease-in-out infinite}
+@keyframes wheel{0%{transform:translateY(0);opacity:1}70%{transform:translateY(12px);opacity:0}100%{opacity:0}}
+@media(max-width:720px){.scroll-hint{display:none}}
+/* Gradient-border glass cards */
+.panel,.t-card,.skill-panel,.cert-card,.contact-panel,.stat{border:1px solid transparent;background:linear-gradient(160deg,#101b31f2,#0a1322f2) padding-box,linear-gradient(140deg,#4f7cff59,#22d3ee14 55%,#6366f13d) border-box;backdrop-filter:blur(6px)}
+.t-card:hover{box-shadow:0 22px 48px #02061090,0 0 0 1px #4f7cff2e}
+.cert-card:hover{box-shadow:0 18px 40px #02061090}
+.stat{transition:transform .3s,box-shadow .3s}
+.stat:hover{transform:translateY(-5px);box-shadow:0 16px 36px #02061090}
+/* Button shine sweep */
+.btn-primary,.btn-send,.nav-cta{position:relative;overflow:hidden}
+.btn-primary::after,.btn-send::after,.nav-cta::after{content:"";position:absolute;top:0;left:-80%;width:50%;height:100%;background:linear-gradient(100deg,transparent,#ffffff59,transparent);transform:skewX(-20deg);transition:left .6s ease}
+.btn-primary:hover::after,.btn-send:hover::after,.nav-cta:hover::after{left:130%}
+/* Section title underline grow */
+.sec-title{position:relative}
+.sec-title::after{content:"";display:block;width:118px;height:4px;border-radius:99px;background:var(--grad);margin-top:20px;transform:scaleX(0);transform-origin:left;transition:transform .9s ease .25s}
+.sec-title.in::after{transform:scaleX(1)}
+.contact-head .sec-title::after{margin-left:auto;margin-right:auto}
+/* Photo glow pulse */
+@keyframes photoPulse{0%,100%{box-shadow:0 0 70px #4f7cff30,0 30px 60px #00000080}50%{box-shadow:0 0 110px #22d3ee40,0 30px 60px #00000080}}
+.photo-arch{animation:photoPulse 5.5s ease-in-out infinite}
+/* Project media shine */
+.proj-media::before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,#ffffff14 48%,transparent 62%);transform:translateX(-120%);transition:transform .8s ease;z-index:2}
+.proj-row:hover .proj-media::before{transform:translateX(120%)}
+/* Skill bars */
+.bars-panel{margin-top:22px}
+.bar-row{margin-bottom:18px}
+.bar-row:last-child{margin-bottom:0}
+.bar-head{display:flex;justify-content:space-between;font-size:13.5px;font-weight:600;margin-bottom:8px}
+.bar-head span:last-child{font-family:var(--font-m);color:#22d3ee}
+.bar-track{height:9px;border-radius:99px;background:#ffffff10;overflow:hidden}
+.bar-fill{height:100%;width:0;border-radius:99px;background:linear-gradient(92deg,#4f7cff,#38bdf8,#22d3ee);box-shadow:0 0 14px #4f7cff66;transition:width 1.4s cubic-bezier(.22,.8,.3,1)}
+/* Footer watermark */
+.foot-watermark{font-family:var(--font-h);font-weight:800;font-size:clamp(56px,11vw,150px);line-height:.95;text-align:center;color:transparent;-webkit-text-stroke:1px #ffffff0d;text-transform:uppercase;letter-spacing:.06em;user-select:none;margin-bottom:34px}
 </style>
 </head>
 <body>
@@ -336,6 +394,9 @@ footer{border-top:1px solid var(--line);padding:64px 8vw 44px;max-width:1440px;m
 <!-- ================= HERO ================= -->
 <section class="hero" id="hero">
   <canvas id="heroCanvas"></canvas>
+  <div class="aurora aurora-1"></div>
+  <div class="aurora aurora-2"></div>
+  <span class="shape s1"></span><span class="shape s2"></span><span class="shape s3"></span><span class="shape s4"></span>
   <div class="glow glow-a" style="top:-160px;right:-120px"></div>
   <div class="glow glow-b" style="bottom:-80px;left:-160px"></div>
   <div class="hero-grid">
@@ -367,6 +428,7 @@ footer{border-top:1px solid var(--line);padding:64px 8vw 44px;max-width:1440px;m
     <div class="stat reveal reveal-d2"><div class="s-val"><span class="count" data-count="30">0</span><em>%</em></div><div class="s-lbl">Faster Resolution</div></div>
     <div class="stat reveal reveal-d3"><div class="s-val"><span class="count" data-count="87">0</span><em>%+</em></div><div class="s-lbl">ML Model Accuracy</div></div>
   </div>
+  <div class="scroll-hint"><div class="mouse"></div>Scroll</div>
 </section>
 
 <!-- ================= SKILLS TICKER ================= -->
@@ -610,6 +672,15 @@ footer{border-top:1px solid var(--line);padding:64px 8vw 44px;max-width:1440px;m
         <div class="pill-row"><span class="pill">ETL Pipelines</span><span class="pill">FastAPI</span><span class="pill">REST APIs</span><span class="pill">XGBoost</span><span class="pill">Random Forest</span><span class="pill">LSTM</span><span class="pill">NLP</span><span class="pill">Deep Learning</span><span class="pill">Power BI</span><span class="pill">Streamlit</span><span class="pill">AWS S3 / Glue / Lambda</span><span class="pill">CI/CD</span><span class="pill">GitHub Actions</span><span class="pill">IBM TRIRIGA</span><span class="pill">DB2</span><span class="pill">Jira</span><span class="pill">Feature Engineering</span><span class="pill">EDA</span><span class="pill">RBAC</span><span class="pill">Advanced Excel</span></div>
       </div>
     </div>
+    <div class="panel spotlight bars-panel reveal">
+      <h3 style="font-family:var(--font-h);font-size:16.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:22px">Core <span style="color:#22d3ee">Proficiency</span></h3>
+      <div class="bar-row"><div class="bar-head"><span>Python</span><span>92%</span></div><div class="bar-track"><div class="bar-fill" data-w="92"></div></div></div>
+      <div class="bar-row"><div class="bar-head"><span>SQL</span><span>90%</span></div><div class="bar-track"><div class="bar-fill" data-w="90"></div></div></div>
+      <div class="bar-row"><div class="bar-head"><span>Power BI &amp; Visualisation</span><span>88%</span></div><div class="bar-track"><div class="bar-fill" data-w="88"></div></div></div>
+      <div class="bar-row"><div class="bar-head"><span>ETL &amp; Data Engineering</span><span>87%</span></div><div class="bar-track"><div class="bar-fill" data-w="87"></div></div></div>
+      <div class="bar-row"><div class="bar-head"><span>Machine Learning</span><span>85%</span></div><div class="bar-track"><div class="bar-fill" data-w="85"></div></div></div>
+      <div class="bar-row"><div class="bar-head"><span>AWS Cloud</span><span>80%</span></div><div class="bar-track"><div class="bar-fill" data-w="80"></div></div></div>
+    </div>
   </div>
 </section>
 
@@ -663,6 +734,7 @@ footer{border-top:1px solid var(--line);padding:64px 8vw 44px;max-width:1440px;m
 
 <!-- ================= FOOTER ================= -->
 <footer>
+  <div class="foot-watermark">Shruthi</div>
   <div class="foot-grid">
     <div>
       <h4>Contact</h4>
@@ -822,6 +894,27 @@ var tt=document.getElementById('tickerTrack'); if(tt){tt.innerHTML+=tt.innerHTML
   }
   draw();
 })();
+// Animated skill bars
+var bObs=new IntersectionObserver(function(entries){
+  entries.forEach(function(e){if(e.isIntersecting){e.target.style.width=e.target.getAttribute('data-w')+'%';bObs.unobserve(e.target);}});
+},{threshold:0.35});
+document.querySelectorAll('.bar-fill').forEach(function(el){bObs.observe(el)});
+// Parallax glows
+var glows=document.querySelectorAll('.glow');
+window.addEventListener('scroll',function(){
+  var y=window.scrollY;
+  glows.forEach(function(g,i){g.style.translate='0 '+Math.round(y*(i%2? -0.05:0.07))+'px';});
+},{passive:true});
+// Magnetic buttons
+if(window.matchMedia('(hover:hover)').matches){
+  document.querySelectorAll('.btn-primary,.nav-cta').forEach(function(btn){
+    btn.addEventListener('mousemove',function(e){
+      var r=btn.getBoundingClientRect();
+      btn.style.transform='translate('+((e.clientX-r.left)/r.width-.5)*7+'px,'+((e.clientY-r.top)/r.height-.5)*5+'px)';
+    });
+    btn.addEventListener('mouseleave',function(){btn.style.transform='';});
+  });
+}
 </script>
 </body>
 </html>
