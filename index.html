@@ -218,6 +218,43 @@ footer{border-top:1px solid var(--line);padding:64px 8vw 44px;max-width:1440px;m
 .foot-bottom{margin-top:48px;padding-top:24px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;color:var(--muted2);font-size:13px}
 .foot-bottom b{color:var(--emerald);font-weight:600}
 
+/* ---------- Animations & motion ---------- */
+#progressBar{position:fixed;top:0;left:0;height:3px;width:0%;background:var(--grad);z-index:1500;box-shadow:0 0 12px #2dd4a788}
+::-webkit-scrollbar{width:10px}
+::-webkit-scrollbar-track{background:#0b1210}
+::-webkit-scrollbar-thumb{background:linear-gradient(#2dd4a7,#a3e635);border-radius:99px}
+.grad{background-size:220% 100%!important;animation:shimmer 5s linear infinite}
+@keyframes shimmer{0%{background-position:0% 50%}100%{background-position:220% 50%}}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-11px)}}
+.float-badge{animation:floaty 4.5s ease-in-out infinite}
+.fb-2{animation-delay:1.4s}
+@keyframes spinSlow{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+.photo-ring{animation:spinSlow 46s linear infinite}
+@keyframes pulseDot{0%,100%{box-shadow:0 0 0 5px #2dd4a71c,0 0 18px #2dd4a766}50%{box-shadow:0 0 0 8px #2dd4a712,0 0 26px #2dd4a7aa}}
+.t-item::before{animation:pulseDot 3.2s ease-in-out infinite}
+#heroCanvas{position:absolute;inset:0;width:100%;height:100%;z-index:0;opacity:.55;pointer-events:none}
+.hero-grid,.stats-row{position:relative;z-index:2}
+.role-rotator{display:inline-block;min-width:270px;color:var(--emerald);transition:opacity .35s ease,transform .35s ease}
+.role-rotator.swap{opacity:0;transform:translateY(10px)}
+.ticker{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:#0b1210;overflow:hidden;padding:18px 0;position:relative;z-index:3}
+.ticker-track{display:flex;gap:0;width:max-content;animation:tick 30s linear infinite}
+.ticker:hover .ticker-track{animation-play-state:paused}
+.ticker-track span{font-family:var(--font-m);font-size:14px;letter-spacing:.3em;text-transform:uppercase;color:var(--muted);padding:0 26px;white-space:nowrap}
+.ticker-track span i{font-style:normal;color:var(--emerald);padding-right:26px}
+@keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.spotlight{position:relative;overflow:hidden}
+.spotlight::before{content:"";position:absolute;inset:0;background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),#2dd4a71c,transparent 65%);opacity:0;transition:opacity .35s;pointer-events:none;z-index:0}
+.spotlight:hover::before{opacity:1}
+.timeline::after{content:"";position:absolute;left:9px;top:8px;width:2px;height:var(--tl,0%);max-height:calc(100% - 16px);background:linear-gradient(#f5c15c,#2dd4a7);box-shadow:0 0 10px #2dd4a788;transition:height .2s linear}
+.proj-media{transition:transform .35s ease;transform-style:preserve-3d;will-change:transform}
+.reveal-left{opacity:0;transform:translateX(-36px);transition:opacity .7s ease,transform .7s ease}
+.reveal-right{opacity:0;transform:translateX(36px);transition:opacity .7s ease,transform .7s ease}
+.reveal-left.in,.reveal-right.in{opacity:1;transform:none}
+.stat .s-val{font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.001s!important;transition-duration:.001s!important}
+}
+
 /* ---------- Reveal ---------- */
 .reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease}
 .reveal.in{opacity:1;transform:none}
@@ -262,6 +299,7 @@ footer{border-top:1px solid var(--line);padding:64px 8vw 44px;max-width:1440px;m
   <div class="pl-pct" id="plPct">0%</div>
 </div>
 
+<div id="progressBar"></div>
 <div class="cursor-glow" id="cursorGlow"></div>
 
 <nav id="mainNav">
@@ -297,13 +335,14 @@ footer{border-top:1px solid var(--line);padding:64px 8vw 44px;max-width:1440px;m
 
 <!-- ================= HERO ================= -->
 <section class="hero" id="hero">
+  <canvas id="heroCanvas"></canvas>
   <div class="glow glow-a" style="top:-160px;right:-120px"></div>
   <div class="glow glow-b" style="bottom:-80px;left:-160px"></div>
   <div class="hero-grid">
     <div>
       <div class="hello reveal">Hello, I'm</div>
       <h1 class="reveal reveal-d1">Shruthi<br><span class="grad">Darwaja</span></h1>
-      <div class="hero-roles reveal reveal-d2">Data Analyst <span>·</span> Data Scientist <span>·</span> Data Engineer</div>
+      <div class="hero-roles reveal reveal-d2">I work as a <span class="role-rotator" id="roleRotator">Data Analyst</span></div>
       <p class="hero-sub reveal reveal-d2">2+ years building enterprise-scale data systems. I turn raw data into strategic insight through SQL, Python, ETL pipelines, ML models, and Power BI dashboards.</p>
       <div class="hero-tags reveal reveal-d3">
         <span class="pill hot">● Available for opportunities</span>
@@ -323,12 +362,19 @@ footer{border-top:1px solid var(--line);padding:64px 8vw 44px;max-width:1440px;m
     </div>
   </div>
   <div class="stats-row">
-    <div class="stat reveal"><div class="s-val">2<em>+</em></div><div class="s-lbl">Years Experience</div></div>
-    <div class="stat reveal reveal-d1"><div class="s-val">50<em>+</em></div><div class="s-lbl">Issues Resolved</div></div>
-    <div class="stat reveal reveal-d2"><div class="s-val">30<em>%</em></div><div class="s-lbl">Faster Resolution</div></div>
-    <div class="stat reveal reveal-d3"><div class="s-val">87<em>%+</em></div><div class="s-lbl">ML Model Accuracy</div></div>
+    <div class="stat reveal"><div class="s-val"><span class="count" data-count="2">0</span><em>+</em></div><div class="s-lbl">Years Experience</div></div>
+    <div class="stat reveal reveal-d1"><div class="s-val"><span class="count" data-count="50">0</span><em>+</em></div><div class="s-lbl">Issues Resolved</div></div>
+    <div class="stat reveal reveal-d2"><div class="s-val"><span class="count" data-count="30">0</span><em>%</em></div><div class="s-lbl">Faster Resolution</div></div>
+    <div class="stat reveal reveal-d3"><div class="s-val"><span class="count" data-count="87">0</span><em>%+</em></div><div class="s-lbl">ML Model Accuracy</div></div>
   </div>
 </section>
+
+<!-- ================= SKILLS TICKER ================= -->
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-track" id="tickerTrack">
+    <span><i>◆</i>SQL</span><span><i>◆</i>Python</span><span><i>◆</i>Power BI</span><span><i>◆</i>Machine Learning</span><span><i>◆</i>ETL Pipelines</span><span><i>◆</i>AWS</span><span><i>◆</i>RAG &amp; LLMs</span><span><i>◆</i>Tableau</span><span><i>◆</i>IBM TRIRIGA</span><span><i>◆</i>Data Quality</span><span><i>◆</i>NLP</span><span><i>◆</i>XGBoost</span>
+  </div>
+</div>
 
 <!-- ================= ABOUT ================= -->
 <section id="about">
@@ -338,7 +384,7 @@ footer{border-top:1px solid var(--line);padding:64px 8vw 44px;max-width:1440px;m
   <p class="sec-sub reveal">Data Engineer &amp; Data Science graduate building enterprise-level solutions from raw data to real insight. Skilled in SQL, Python, and Advanced Excel, I develop and maintain Power BI dashboards, automate ETL workflows, and build machine learning models that drive measurable business outcomes.</p>
   <p class="sec-sub reveal" style="margin-top:14px">From leading IBM TRIRIGA upgrades for Walmart to building healthcare analytics dashboards at TruBridge and RAG systems that measure LLM hallucinations — I thrive at the intersection of engineering precision and analytical depth.</p>
   <div class="about-grid">
-    <div class="panel reveal">
+    <div class="panel spotlight reveal">
       <span class="corner tl"></span><span class="corner br"></span>
       <h3>Data <span>Engineering</span></h3>
       <p>Pipelines and platforms that move data reliably — from enterprise ETL on DB2 and Data Integrator to cloud workflows on AWS S3, Glue and Lambda, with data quality and access control built in.</p>
@@ -355,7 +401,7 @@ footer{border-top:1px solid var(--line);padding:64px 8vw 44px;max-width:1440px;m
       </div>
     </div>
   </div>
-  <div class="panel reveal" style="margin-top:26px">
+  <div class="panel spotlight reveal" style="margin-top:26px">
     <div class="about-meta">
       <div><div class="meta-label">Location</div><div class="meta-val">West Haven, CT — USA</div></div>
       <div><div class="meta-label">Phone</div><div class="meta-val"><a href="tel:+12034108460">+1 203-410-8460</a></div></div>
@@ -373,7 +419,7 @@ footer{border-top:1px solid var(--line);padding:64px 8vw 44px;max-width:1440px;m
   <p class="sec-sub reveal">Enterprise data work, healthcare analytics, and a habit of measurable results.</p>
   <div class="timeline">
     <div class="t-item reveal">
-      <div class="t-card">
+      <div class="t-card spotlight">
         <div class="t-head"><div class="t-role">Healthcare Data Analytics Extern</div><span class="current-pill">Current</span></div>
         <div class="t-company">TruBridge</div>
         <div class="t-meta">Jan 2026 – Present · Remote</div>
@@ -388,7 +434,7 @@ footer{border-top:1px solid var(--line);padding:64px 8vw 44px;max-width:1440px;m
       </div>
     </div>
     <div class="t-item reveal">
-      <div class="t-card">
+      <div class="t-card spotlight">
         <div class="t-head"><div class="t-role">Programmer Analyst</div></div>
         <div class="t-company">Cognizant Technology Solutions</div>
         <div class="t-meta">Jun 2023 – Dec 2024 · Hyderabad, India</div>
@@ -404,7 +450,7 @@ footer{border-top:1px solid var(--line);padding:64px 8vw 44px;max-width:1440px;m
       </div>
     </div>
     <div class="t-item reveal">
-      <div class="t-card">
+      <div class="t-card spotlight">
         <div class="t-head"><div class="t-role">Programmer Analyst Trainee</div></div>
         <div class="t-company">Cognizant Technology Solutions</div>
         <div class="t-meta">Oct 2022 – May 2023 · Hyderabad, India</div>
@@ -426,7 +472,7 @@ footer{border-top:1px solid var(--line);padding:64px 8vw 44px;max-width:1440px;m
   <h2 class="sec-title reveal">My <span class="grad">Education</span></h2>
   <div class="timeline">
     <div class="t-item reveal">
-      <div class="t-card">
+      <div class="t-card spotlight">
         <div class="t-head"><div class="t-role">Master of Science, Data Science</div></div>
         <div class="t-company">University of New Haven · Tagliatela College of Engineering</div>
         <div class="t-meta">2025 – Dec 2026 · West Haven, CT</div>
@@ -435,7 +481,7 @@ footer{border-top:1px solid var(--line);padding:64px 8vw 44px;max-width:1440px;m
       </div>
     </div>
     <div class="t-item reveal">
-      <div class="t-card">
+      <div class="t-card spotlight">
         <div class="t-head"><div class="t-role">B.Tech, Computer Science &amp; Engineering</div></div>
         <div class="t-company">Vidya Jyothi Institute of Technology</div>
         <div class="t-meta">2018 – 2022 · Hyderabad, India</div>
@@ -444,7 +490,7 @@ footer{border-top:1px solid var(--line);padding:64px 8vw 44px;max-width:1440px;m
       </div>
     </div>
     <div class="t-item reveal">
-      <div class="t-card">
+      <div class="t-card spotlight">
         <div class="t-head"><div class="t-role">High School — MPC</div></div>
         <div class="t-company">Narayana Junior College</div>
         <div class="t-meta">2016 – 2018 · India</div>
@@ -462,7 +508,7 @@ footer{border-top:1px solid var(--line);padding:64px 8vw 44px;max-width:1440px;m
   <p class="sec-sub reveal">Real projects, real code — every project below links to its GitHub repository.</p>
   <div class="proj-list">
 
-    <div class="proj-row reveal">
+    <div class="proj-row reveal-left">
       <div>
         <div class="proj-num">01</div>
         <div class="proj-cat">Computer Vision &amp; Research</div>
@@ -474,7 +520,7 @@ footer{border-top:1px solid var(--line);padding:64px 8vw 44px;max-width:1440px;m
       <div class="proj-media"><img src="assets/images/portfolio/Project4_CAP.png" alt="SH17-Guard PPE Compliance"></div>
     </div>
 
-    <div class="proj-row flip reveal">
+    <div class="proj-row flip reveal-right">
       <div>
         <div class="proj-num">02</div>
         <div class="proj-cat">NLP &amp; Retrieval-Augmented Generation</div>
@@ -486,7 +532,7 @@ footer{border-top:1px solid var(--line);padding:64px 8vw 44px;max-width:1440px;m
       <div class="proj-media"><img src="assets/images/portfolio/Project2_SDA_CT.png" alt="Multimodal CTI-RAG"></div>
     </div>
 
-    <div class="proj-row reveal">
+    <div class="proj-row reveal-left">
       <div>
         <div class="proj-num">03</div>
         <div class="proj-cat">NLP &amp; LLM Evaluation</div>
@@ -498,7 +544,7 @@ footer{border-top:1px solid var(--line);padding:64px 8vw 44px;max-width:1440px;m
       <div class="proj-media"><img src="assets/images/portfolio/Project1_ISL.png" alt="RAG Hallucination Detection"></div>
     </div>
 
-    <div class="proj-row flip reveal">
+    <div class="proj-row flip reveal-right">
       <div>
         <div class="proj-num">04</div>
         <div class="proj-cat">Full-Stack Development</div>
@@ -510,7 +556,7 @@ footer{border-top:1px solid var(--line);padding:64px 8vw 44px;max-width:1440px;m
       <div class="proj-media"><img src="assets/images/portfolio/realestate.png" alt="Real Estate Management System"></div>
     </div>
 
-    <div class="proj-row reveal">
+    <div class="proj-row reveal-left">
       <div>
         <div class="proj-num">05</div>
         <div class="proj-cat">Full-Stack Development</div>
@@ -532,19 +578,19 @@ footer{border-top:1px solid var(--line);padding:64px 8vw 44px;max-width:1440px;m
     <div class="sec-label reveal">05 / Skills</div>
     <h2 class="sec-title reveal">Technical <span class="grad">Toolkit</span></h2>
     <div class="skills-grid">
-      <div class="skill-panel reveal">
+      <div class="skill-panel spotlight reveal">
         <h3>Languages <span>&amp; Query</span></h3>
         <div class="pill-row"><span class="pill">Python</span><span class="pill">SQL</span><span class="pill">Java</span><span class="pill">R</span><span class="pill">HTML5</span><span class="pill">CSS3</span></div>
       </div>
-      <div class="skill-panel reveal reveal-d1">
+      <div class="skill-panel spotlight reveal reveal-d1">
         <h3>Data Science <span>&amp; ML Libraries</span></h3>
         <div class="pill-row"><span class="pill">Pandas</span><span class="pill">NumPy</span><span class="pill">Scikit-learn</span><span class="pill">TensorFlow</span><span class="pill">PyTorch</span><span class="pill">OpenCV</span><span class="pill">Matplotlib</span></div>
       </div>
-      <div class="skill-panel reveal reveal-d1">
+      <div class="skill-panel spotlight reveal reveal-d1">
         <h3>Data Engineering <span>&amp; Cloud</span></h3>
         <div class="pill-row"><span class="pill">AWS</span><span class="pill">Docker</span><span class="pill">PostgreSQL</span><span class="pill">MySQL</span><span class="pill">MongoDB</span><span class="pill">Flask</span><span class="pill">Git</span></div>
       </div>
-      <div class="skill-panel reveal reveal-d2">
+      <div class="skill-panel spotlight reveal reveal-d2">
         <h3>Concepts <span>&amp; Platforms</span></h3>
         <div class="pill-row"><span class="pill">ETL Pipelines</span><span class="pill">FastAPI</span><span class="pill">REST APIs</span><span class="pill">XGBoost</span><span class="pill">Random Forest</span><span class="pill">LSTM</span><span class="pill">NLP</span><span class="pill">Deep Learning</span><span class="pill">Power BI</span><span class="pill">Streamlit</span><span class="pill">AWS S3 / Glue / Lambda</span><span class="pill">CI/CD</span><span class="pill">GitHub Actions</span><span class="pill">IBM TRIRIGA</span><span class="pill">DB2</span><span class="pill">Jira</span><span class="pill">Feature Engineering</span><span class="pill">EDA</span><span class="pill">RBAC</span><span class="pill">Advanced Excel</span></div>
       </div>
@@ -557,22 +603,22 @@ footer{border-top:1px solid var(--line);padding:64px 8vw 44px;max-width:1440px;m
   <div class="sec-label reveal">06 / Certifications</div>
   <h2 class="sec-title reveal">Creden<span class="grad">tials</span></h2>
   <div class="cert-grid">
-    <div class="cert-card reveal">
+    <div class="cert-card spotlight reveal">
       <div class="cert-ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></div>
       <div class="cert-name">Python for Data Science &amp; Machine Learning</div>
       <div class="cert-org">Coursera</div>
     </div>
-    <div class="cert-card reveal reveal-d1">
+    <div class="cert-card spotlight reveal reveal-d1">
       <div class="cert-ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="8" rx="2" ry="2"/><rect x="2" y="14" width="20" height="8" rx="2" ry="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/></svg></div>
       <div class="cert-name">Cisco Networking Certification</div>
       <div class="cert-org">Cisco</div>
     </div>
-    <div class="cert-card reveal reveal-d2">
+    <div class="cert-card spotlight reveal reveal-d2">
       <div class="cert-ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></div>
       <div class="cert-name">Qlik Data Analysis Certification</div>
       <div class="cert-org">Qlik</div>
     </div>
-    <div class="cert-card reveal reveal-d3">
+    <div class="cert-card spotlight reveal reveal-d3">
       <div class="cert-ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><polyline points="8.5 13 7 22 12 19 17 22 15.5 13"/></svg></div>
       <div class="cert-name">Google Data Analyst Certificate</div>
       <div class="cert-org">Google</div>
@@ -588,7 +634,7 @@ footer{border-top:1px solid var(--line);padding:64px 8vw 44px;max-width:1440px;m
     <h2 class="sec-title reveal" style="font-size:clamp(40px,6vw,72px)">Get In <span class="grad">Touch</span></h2>
     <p class="sec-sub reveal" style="margin:0 auto">I'm currently open to full-time Data Analyst, Data Science and Data Engineering roles. Whether you have a project, an opportunity, or just want to talk data — my inbox is open, and I usually reply within 24–48 hours.</p>
   </div>
-  <div class="contact-panel reveal">
+  <div class="contact-panel spotlight reveal">
     <h3>Send a Message</h3>
     <form id="contactForm">
       <div class="f-field"><label for="cfName">Name</label><input id="cfName" type="text" placeholder="Your name" required></div>
@@ -677,6 +723,90 @@ document.getElementById('contactForm').addEventListener('submit',function(ev){
   var body=encodeURIComponent(msg+'\n\n— '+name+' ('+email+')');
   window.location.href='mailto:shruthidarwaja@gmail.com?subject='+encodeURIComponent(subj)+'&body='+body;
 });
+</script>
+<script>
+// Scroll progress bar
+var pBar=document.getElementById('progressBar');
+window.addEventListener('scroll',function(){
+  var h=document.documentElement;
+  var p=h.scrollTop/(h.scrollHeight-h.clientHeight)*100;
+  pBar.style.width=p+'%';
+},{passive:true});
+// Rotating roles
+(function(){
+  var roles=['Data Analyst','Data Scientist','Data Engineer','ML Explorer'],el=document.getElementById('roleRotator'),i=0;
+  if(!el)return;
+  setInterval(function(){
+    el.classList.add('swap');
+    setTimeout(function(){i=(i+1)%roles.length;el.textContent=roles[i];el.classList.remove('swap');},360);
+  },2600);
+})();
+// Animated counters
+var cObs=new IntersectionObserver(function(entries){
+  entries.forEach(function(e){
+    if(!e.isIntersecting)return;
+    var el=e.target,target=+el.getAttribute('data-count'),t0=null;
+    function step(ts){if(!t0)t0=ts;var pr=Math.min(1,(ts-t0)/1400);el.textContent=Math.floor(target*(1-Math.pow(1-pr,3)));if(pr<1)requestAnimationFrame(step);else el.textContent=target;}
+    requestAnimationFrame(step);cObs.unobserve(el);
+  });
+},{threshold:0.5});
+document.querySelectorAll('.count').forEach(function(el){cObs.observe(el)});
+// Observe slide-in rows too
+document.querySelectorAll('.reveal-left,.reveal-right').forEach(function(el){io.observe(el)});
+// Spotlight hover tracking
+document.querySelectorAll('.spotlight').forEach(function(card){
+  card.addEventListener('mousemove',function(e){
+    var r=card.getBoundingClientRect();
+    card.style.setProperty('--mx',((e.clientX-r.left)/r.width*100)+'%');
+    card.style.setProperty('--my',((e.clientY-r.top)/r.height*100)+'%');
+  });
+});
+// Project image tilt
+if(window.matchMedia('(hover:hover)').matches){
+  document.querySelectorAll('.proj-media').forEach(function(m){
+    m.addEventListener('mousemove',function(e){
+      var r=m.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+      m.style.transform='perspective(900px) rotateY('+(x*7)+'deg) rotateX('+(-y*7)+'deg)';
+    });
+    m.addEventListener('mouseleave',function(){m.style.transform='perspective(900px)';});
+  });
+}
+// Timeline progress fill
+var tls=document.querySelectorAll('.timeline');
+window.addEventListener('scroll',function(){
+  tls.forEach(function(tl){
+    var r=tl.getBoundingClientRect(),vh=window.innerHeight;
+    var pr=(vh*0.75-r.top)/r.height; pr=Math.max(0,Math.min(1,pr));
+    tl.style.setProperty('--tl',(pr*100)+'%');
+  });
+},{passive:true});
+// Duplicate ticker content for a seamless loop
+var tt=document.getElementById('tickerTrack'); if(tt){tt.innerHTML+=tt.innerHTML;}
+// Hero particle network (data-neurons)
+(function(){
+  var cv=document.getElementById('heroCanvas'); if(!cv)return;
+  var ctx=cv.getContext('2d'),W,H,pts=[],mouse={x:-999,y:-999};
+  var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function resize(){var hero=document.getElementById('hero');W=cv.width=hero.offsetWidth;H=cv.height=hero.offsetHeight;
+    var n=Math.min(85,Math.floor(W*H/16000));pts=[];
+    for(var i=0;i<n;i++)pts.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35,r:Math.random()*1.6+.6});
+  }
+  resize();window.addEventListener('resize',resize);
+  document.getElementById('hero').addEventListener('mousemove',function(e){var r=cv.getBoundingClientRect();mouse.x=e.clientX-r.left;mouse.y=e.clientY-r.top;});
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    for(var i=0;i<pts.length;i++){var p=pts[i];p.x+=p.vx;p.y+=p.vy;
+      if(p.x<0||p.x>W)p.vx*=-1; if(p.y<0||p.y>H)p.vy*=-1;
+      ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,6.283);ctx.fillStyle='rgba(45,212,167,.75)';ctx.fill();
+      for(var j=i+1;j<pts.length;j++){var q=pts[j],dx=p.x-q.x,dy=p.y-q.y,d=dx*dx+dy*dy;
+        if(d<12100){ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);ctx.strokeStyle='rgba(45,212,167,'+(0.14*(1-d/12100))+')';ctx.lineWidth=1;ctx.stroke();}}
+      var mdx=p.x-mouse.x,mdy=p.y-mouse.y,md=mdx*mdx+mdy*mdy;
+      if(md<32400){ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(mouse.x,mouse.y);ctx.strokeStyle='rgba(245,193,92,.28)';ctx.lineWidth=1;ctx.stroke();}
+    }
+    if(!reduced)requestAnimationFrame(draw);
+  }
+  draw();
+})();
 </script>
 </body>
 </html>
